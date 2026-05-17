@@ -1,3 +1,5 @@
+import os
+
 from fastapi import FastAPI, Request
 from fastapi.staticfiles import StaticFiles
 from starlette.templating import Jinja2Templates
@@ -6,12 +8,16 @@ from app.auth import get_current_user
 from app.database import get_supabase
 from app.routers import admin, auth_router, companies, reviews_router, search, upvotes
 
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
 app = FastAPI(title="Teman Magang", version="1.0.0")
 
-templates = Jinja2Templates(directory="app/templates")
+templates = Jinja2Templates(directory=os.path.join(BASE_DIR, "templates"))
 app.state.templates = templates
 
-app.mount("/static", StaticFiles(directory="app/static"), name="static")
+static_dir = os.path.join(BASE_DIR, "static")
+if os.path.isdir(static_dir) and os.listdir(static_dir):
+    app.mount("/static", StaticFiles(directory=static_dir), name="static")
 
 app.include_router(admin.router)
 app.include_router(auth_router.router)
