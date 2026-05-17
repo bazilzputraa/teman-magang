@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block content %}
+<div style="max-width:1100px;margin:0 auto;padding:40px 20px">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:32px;flex-wrap:wrap;gap:10px">
+    <h1 style="font-size:32px;display:inline-block;background:#000;color:#fff;padding:4px 20px">⚡ DASHBOARD ADMIN</h1>
+    <a href="/" class="brutal-btn brutal-btn-yellow" style="padding:8px 20px">&larr; KE BERANDA</a>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:32px">
+    <div style="background:#ffde21;border:4px solid #000;box-shadow:7px 7px 0 #000;padding:24px;text-align:center">
+      <div style="font-size:40px;font-family:Impact,'Arial Black',sans-serif">{{ total_companies }}</div>
+      <div style="font-size:13px;font-weight:bold;text-transform:uppercase;margin-top:6px">🏢 Total Perusahaan</div>
+    </div>
+    <div style="background:#ff1493;border:4px solid #000;box-shadow:7px 7px 0 #000;padding:24px;text-align:center;color:#fff">
+      <div style="font-size:40px;font-family:Impact,'Arial Black',sans-serif">{{ total_reviews }}</div>
+      <div style="font-size:13px;font-weight:bold;text-transform:uppercase;margin-top:6px">📝 Total Ulasan</div>
+    </div>
+    <div style="background:#00e5ff;border:4px solid #000;box-shadow:7px 7px 0 #000;padding:24px;text-align:center">
+      <div style="font-size:40px;font-family:Impact,'Arial Black',sans-serif">{{ total_users }}</div>
+      <div style="font-size:13px;font-weight:bold;text-transform:uppercase;margin-top:6px">👥 Total Pengguna</div>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-bottom:32px">
+    <a href="/admin/companies" style="display:flex;align-items:center;gap:14px;background:#fff;border:4px solid #000;box-shadow:7px 7px 0 #000;padding:20px;text-decoration:none;color:#000">
+      <span style="font-size:36px">🏢</span>
+      <div>
+        <div style="font-weight:bold;font-size:15px;text-transform:uppercase">Kelola Perusahaan</div>
+        <div style="font-size:12px;font-weight:bold;margin-top:2px">Tambah, edit, atau hapus perusahaan</div>
+      </div>
+    </a>
+    <a href="/admin/reviews" style="display:flex;align-items:center;gap:14px;background:#fff;border:4px solid #000;box-shadow:7px 7px 0 #ff1493;padding:20px;text-decoration:none;color:#000">
+      <span style="font-size:36px">📝</span>
+      <div>
+        <div style="font-weight:bold;font-size:15px;text-transform:uppercase">Kelola Ulasan</div>
+        <div style="font-size:12px;font-weight:bold;margin-top:2px">Lihat dan hapus ulasan pengguna</div>
+      </div>
+    </a>
+    <a href="/admin/users" style="display:flex;align-items:center;gap:14px;background:#fff;border:4px solid #000;box-shadow:7px 7px 0 #00e5ff;padding:20px;text-decoration:none;color:#000">
+      <span style="font-size:36px">👥</span>
+      <div>
+        <div style="font-weight:bold;font-size:15px;text-transform:uppercase">Kelola Pengguna</div>
+        <div style="font-size:12px;font-weight:bold;margin-top:2px">Atur hak admin, lihat & hapus pengguna</div>
+      </div>
+    </a>
+  </div>
+
+  {% if latest_reviews %}
+  <h2 style="font-size:24px;margin-bottom:16px;background:#000;color:#fff;padding:4px 14px;display:inline-block">🔥 ULASAN TERBARU</h2>
+  <div style="display:flex;flex-direction:column;gap:10px">
+    {% for r in latest_reviews %}
+    <div style="border:3px solid #000;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;background:#fff">
+      <div>
+        <span style="font-weight:bold;text-transform:uppercase">{{ r.companies.name }}</span>
+        <span class="brutal-tag" style="margin-left:8px;font-size:10px">OLEH {{ r.profiles.display_name }}</span>
+        <span style="margin-left:6px;font-weight:bold">{{ r.culture_rating }}/100</span>
+      </div>
+      <span style="font-weight:bold;font-size:12px;text-transform:uppercase">{{ r.created_at[:10] }}</span>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

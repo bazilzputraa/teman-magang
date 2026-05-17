@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<div style="max-width:640px;margin:0 auto;padding:40px 20px">
+  <a href="/admin/companies" class="brutal-btn brutal-btn-black" style="padding:8px 20px;margin-bottom:20px">&larr; KEMBALI</a>
+
+  <div class="brutal-card" style="padding:30px">
+    <h1 style="font-size:26px;margin-bottom:24px">{{ "EDIT PERUSAHAAN ✏️" if company else "TAMBAH PERUSAHAAN 🏢" }}</h1>
+
+    <form method="post" style="display:flex;flex-direction:column;gap:16px">
+      <div>
+        <label style="display:block;font-weight:bold;font-size:12px;text-transform:uppercase;margin-bottom:6px">💜 Nama Perusahaan</label>
+        <input type="text" name="name" required value="{{ company.name if company else '' }}" class="brutal-input">
+      </div>
+      <div>
+        <label style="display:block;font-weight:bold;font-size:12px;text-transform:uppercase;margin-bottom:6px">💖 Deskripsi</label>
+        <textarea name="description" rows="3" class="brutal-input">{{ company.description if company else '' }}</textarea>
+      </div>
+      <div>
+        <label style="display:block;font-weight:bold;font-size:12px;text-transform:uppercase;margin-bottom:6px">🧡 Lokasi</label>
+        <input type="text" name="location" value="{{ company.location if company else '' }}" class="brutal-input">
+      </div>
+      <div>
+        <label style="display:block;font-weight:bold;font-size:12px;text-transform:uppercase;margin-bottom:6px">💙 Website</label>
+        <input type="url" name="website" placeholder="https://" value="{{ company.website if company else '' }}" class="brutal-input">
+      </div>
+      <button type="submit" class="brutal-btn brutal-btn-pink" style="padding:12px;font-size:15px;width:100%">
+        {{ "SIMPAN 💾" if company else "TAMBAH ✨" }}
+      </button>
+    </form>
+  </div>
+</div>
+{% endblock %}

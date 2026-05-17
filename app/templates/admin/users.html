@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block content %}
+<div style="max-width:1100px;margin:0 auto;padding:40px 20px">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;flex-wrap:wrap;gap:10px">
+    <h1 style="font-size:28px;display:inline-block;background:#000;color:#fff;padding:4px 16px">👥 KELOLA PENGGUNA</h1>
+    <a href="/admin" class="brutal-btn brutal-btn-yellow" style="padding:8px 20px">&larr; ADMIN</a>
+  </div>
+
+  <div style="overflow-x:auto">
+    <table style="width:100%;border-collapse:collapse;border:3px solid #000">
+      <thead>
+        <tr style="background:#000;color:#fff;text-transform:uppercase;font-size:12px">
+          <th style="padding:10px 12px;text-align:left;border:2px solid #000">Email</th>
+          <th style="padding:10px 12px;text-align:left;border:2px solid #000">Nama Tampilan</th>
+          <th style="padding:10px 12px;text-align:center;border:2px solid #000">Admin</th>
+          <th style="padding:10px 12px;text-align:center;border:2px solid #000">Ulasan</th>
+          <th style="padding:10px 12px;text-align:center;border:2px solid #000">Bergabung</th>
+          <th style="padding:10px 12px;text-align:center;border:2px solid #000">Aksi</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for u in users %}
+        <tr style="border:2px solid #000;background:#fff">
+          <td style="padding:10px 12px;font-weight:bold;border:2px solid #000">{{ u.email }}</td>
+          <td style="padding:10px 12px;border:2px solid #000">{{ u.display_name }}</td>
+          <td style="padding:10px 12px;text-align:center;border:2px solid #000">
+            {% if u.is_admin %}
+            <span class="brutal-tag" style="background:#39ff14;font-size:10px">ADMIN ✅</span>
+            {% else %}
+            <span class="brutal-tag" style="background:#ff1493;color:#fff;font-size:10px">USER</span>
+            {% endif %}
+          </td>
+          <td style="padding:10px 12px;text-align:center;font-weight:bold;border:2px solid #000">{{ u.review_count }}</td>
+          <td style="padding:10px 12px;text-align:center;font-size:12px;font-weight:bold;border:2px solid #000">{{ u.created_at[:10] if u.created_at else "—" }}</td>
+          <td style="padding:10px 12px;text-align:center;border:2px solid #000">
+            <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap">
+              <form method="post" action="/admin/users/{{ u.id }}/toggle-admin">
+                <button type="submit" class="brutal-btn brutal-btn-cyan" style="padding:4px 12px;font-size:11px">
+                  {{ "TURUNKAN" if u.is_admin else "JADIKAN ADMIN" }}
+                </button>
+              </form>
+              <form method="post" action="/admin/users/{{ u.id }}/delete" onsubmit="return confirm('Hapus pengguna {{ u.email }}? Semua ulasan dan upvote terkait akan ikut terhapus.')">
+                <button type="submit" class="brutal-btn brutal-btn-black" style="padding:4px 12px;font-size:11px">HAPUS</button>
+              </form>
+            </div>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {% if not users %}
+  <div style="border:4px dashed #000;padding:60px 20px;text-align:center;margin-top:24px">
+    <p style="font-size:20px;font-weight:bold;text-transform:uppercase">BELUM ADA PENGGUNA</p>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

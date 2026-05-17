@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block content %}
+<div style="max-width:900px;margin:0 auto;padding:40px 20px">
+
+  <a href="/" class="brutal-btn brutal-btn-black" style="padding:8px 20px;margin-bottom:24px">&larr; KEMBALI</a>
+
+  <div class="brutal-card" style="padding:30px;margin-bottom:32px">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;margin-bottom:16px">
+      <h1 style="font-size:36px;letter-spacing:-1px">{{ company.name }}</h1>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <span class="brutal-tag" style="background:#000;color:#fff;font-size:14px">{{ company.location or "—" }}</span>
+        {% if company.website %}
+        <span class="brutal-tag" style="background:#00e5ff;font-size:14px">🌐 WEBSITE</span>
+        {% endif %}
+      </div>
+    </div>
+    <p style="font-size:15px;line-height:1.5;margin-bottom:24px">{{ company.description or "Belum ada deskripsi." }}</p>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px">
+      <div style="background:#ffde21;border:3px solid #000;padding:16px;text-align:center">
+        <div style="font-size:28px;font-family:Impact,'Arial Black',sans-serif">{{ avg_overall }}</div>
+        <div style="font-size:11px;font-weight:bold;text-transform:uppercase;margin-top:4px">Rating</div>
+      </div>
+      <div style="background:#ff1493;border:3px solid #000;padding:16px;text-align:center;color:#fff">
+        <div style="font-size:28px;font-family:Impact,'Arial Black',sans-serif">{{ counts.total }}</div>
+        <div style="font-size:11px;font-weight:bold;text-transform:uppercase;margin-top:4px">Total Ulasan</div>
+      </div>
+      <div style="background:#39ff14;border:3px solid #000;padding:16px;text-align:center">
+        <div style="font-size:28px;font-family:Impact,'Arial Black',sans-serif">{{ paid_pct }}%</div>
+        <div style="font-size:11px;font-weight:bold;text-transform:uppercase;margin-top:4px">Dibayar</div>
+      </div>
+      <div style="background:#00e5ff;border:3px solid #000;padding:16px;text-align:center">
+        <div style="font-size:28px;font-family:Impact,'Arial Black',sans-serif">{{ avg_culture }}</div>
+        <div style="font-size:11px;font-weight:bold;text-transform:uppercase;margin-top:4px">Kultur</div>
+      </div>
+    </div>
+  </div>
+
+  {% if user and not user_review %}
+  <div style="text-align:center;margin-bottom:32px">
+    <a href="/reviews/new/{{ company.id }}" class="brutal-btn brutal-btn-pink" style="padding:14px 40px;font-size:18px">TULIS ULASAN ✍️</a>
+  </div>
+  {% elif user_review %}
+  <div style="background:#39ff14;border:4px solid #000;padding:14px 20px;margin-bottom:24px;font-weight:bold;font-size:16px;text-transform:uppercase;text-align:center">
+    ✅ KAMU SUDAH MENULIS ULASAN UNTUK PERUSAHAAN INI.
+  </div>
+  {% else %}
+  <div style="text-align:center;margin-bottom:32px">
+    <a href="/auth/login" class="brutal-btn brutal-btn-black" style="padding:12px 30px;font-size:16px">LOGIN UNTUK MENULIS ULASAN 🔑</a>
+  </div>
+  {% endif %}
+
+  <h2 style="font-size:26px;margin-bottom:20px;display:inline-block;background:#000;color:#fff;padding:4px 16px">📝 ULASAN ALUMNI</h2>
+
+  <div style="display:flex;flex-direction:column;gap:16px" id="reviews-list">
+    {% for r in reviews %}
+    <div id="review-{{ r.id }}" class="brutal-card" style="padding:24px">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px;flex-wrap:wrap;gap:10px">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <span class="brutal-tag" style="background:#000;color:#fff">{{ r.profiles.display_name }}</span>
+          <span style="font-weight:bold;font-size:12px;text-transform:uppercase">{{ r.created_at[:10] }}</span>
+        </div>
+        <button
+          hx-post="/upvotes/toggle/{{ r.id }}"
+          hx-target="#upvote-{{ r.id }}"
+          hx-swap="innerHTML"
+          class="brutal-btn brutal-btn-yellow"
+          style="padding:6px 16px;font-size:13px;display:flex;align-items:center;gap:4px">
+          👍 <span id="upvote-{{ r.id }}">{{ r.upvote_count }}</span>
+        </button>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:12px;margin-bottom:14px;font-weight:bold;font-size:14px">
+        <span class="brutal-tag" style="background:#ffde21">KULTUR: {{ r.culture_rating }}/100</span>
+        <span class="brutal-tag" style="background:#00e5ff">BEBAN: {{ r.workload_rating }}/100</span>
+        <span class="brutal-tag" style="background:{{ '#39ff14' if r.stipend_status == 'paid' else '#ff1493' }};color:{{ '#000' if r.stipend_status == 'paid' else '#fff' }}">
+          {{ "DIBAYAR" if r.stipend_status == "paid" else "TIDAK DIBAYAR" }}
+          {% if r.stipend_amount %}— Rp{{ "{:,}".format(r.stipend_amount) }}{% endif %}
+        </span>
+      </div>
+
+      {% if r.review_text %}
+      <p style="font-size:14px;line-height:1.6">{{ r.review_text }}</p>
+      {% endif %}
+    </div>
+    {% endfor %}
+
+    {% if not reviews %}
+    <div style="border:4px dashed #000;padding:60px 20px;text-align:center">
+      <p style="font-size:20px;font-weight:bold;text-transform:uppercase">BELUM ADA ULASAN</p>
+      <p style="margin-top:8px">Jadilah yang pertama! 🎯</p>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

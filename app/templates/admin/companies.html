@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<div style="max-width:1100px;margin:0 auto;padding:40px 20px">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;flex-wrap:wrap;gap:10px">
+    <h1 style="font-size:28px;display:inline-block;background:#000;color:#fff;padding:4px 16px">🏢 KELOLA PERUSAHAAN</h1>
+    <a href="/admin" class="brutal-btn brutal-btn-yellow" style="padding:8px 20px">&larr; ADMIN</a>
+  </div>
+
+  <div style="margin-bottom:24px">
+    <a href="/admin/companies/new" class="brutal-btn brutal-btn-pink" style="padding:10px 24px;font-size:14px">+ TAMBAH PERUSAHAAN ✨</a>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:10px">
+    {% for c in companies %}
+    <div style="background:#fff;border:3px solid #000;box-shadow:5px 5px 0 #000;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+      <div>
+        <div style="font-weight:bold;font-size:16px;text-transform:uppercase">{{ c.name }}</div>
+        <div style="font-size:12px;font-weight:bold;margin-top:4px">{{ c.review_count }} ULASAN &middot; {{ c.location or "—" }}</div>
+      </div>
+      <div style="display:flex;gap:8px">
+        <a href="/admin/companies/{{ c.id }}/edit" class="brutal-btn brutal-btn-cyan" style="padding:6px 16px;font-size:12px">EDIT</a>
+        <form method="post" action="/admin/companies/{{ c.id }}/delete" onsubmit="return confirm('Hapus {{ c.name }}? Semua ulasan terkait juga akan dihapus.')">
+          <button type="submit" class="brutal-btn brutal-btn-black" style="padding:6px 16px;font-size:12px">HAPUS</button>
+        </form>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

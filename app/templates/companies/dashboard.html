@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block content %}
+<div style="max-width:1200px;margin:0 auto;padding:40px 20px">
+
+  <div style="text-align:center;margin-bottom:40px;position:relative">
+    <div style="background:#ffde21;border:4px solid #000;box-shadow:8px 8px 0 #000;padding:40px 20px;transform:rotate(-0.5deg)">
+      <h1 style="font-size:48px;color:#000;margin-bottom:8px;letter-spacing:-1px">CARI TEMPAT MAGANG IMPIANMU</h1>
+      <p style="font-size:18px;font-weight:bold;text-transform:uppercase;font-family:Impact,'Arial Black',sans-serif;letter-spacing:0.5px">Lihat ulasan jujur dari para alumni magang di berbagai perusahaan Indonesia.</p>
+    </div>
+    <div style="position:absolute;top:-8px;right:-8px;width:40px;height:40px;background:#ff1493;border:3px solid #000"></div>
+    <div style="position:absolute;bottom:-8px;left:-8px;width:30px;height:30px;background:#00e5ff;border:3px solid #000"></div>
+  </div>
+
+  <form hx-get="/search" hx-target="#company-grid" hx-trigger="submit, keyup delay:300ms" style="margin-bottom:32px">
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <input type="text" name="q" placeholder="CARI PERUSAHAAN..."
+          class="brutal-input" style="flex:1;min-width:200px;text-transform:uppercase">
+        <select name="stipend" class="brutal-input" style="flex:0 0 auto;min-width:180px;cursor:pointer;text-transform:uppercase">
+          <option value="">SEMUA STATUS</option>
+          <option value="paid">DIBAYAR</option>
+          <option value="unpaid">TIDAK DIBAYAR</option>
+        </select>
+        <button type="submit" class="brutal-btn brutal-btn-pink" style="padding:10px 30px;font-size:14px">CARI 🔥</button>
+      </div>
+    </div>
+  </form>
+
+  <div id="company-grid">
+    {% include "companies/_list.html" %}
+  </div>
+
+  {% if latest_reviews %}
+  <hr class="brutal" style="margin-top:60px">
+  <h2 style="font-size:28px;margin-bottom:24px;display:inline-block;background:#000;color:#fff;padding:4px 16px">🔥 ULASAN TERBARU</h2>
+  <div style="display:flex;flex-direction:column;gap:12px">
+    {% for r in latest_reviews %}
+    <div class="brutal-card" style="padding:20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
+      <div>
+        <a href="/companies/{{ r.company_id }}" style="font-size:16px;font-weight:bold;text-transform:uppercase;color:#000;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px">{{ r.companies.name }}</a>
+        <span style="display:inline-block;margin-left:10px;background:#ffde21;border:2px solid #000;padding:2px 8px;font-size:11px;font-weight:bold;text-transform:uppercase">{{ r.profiles.display_name }}</span>
+        <span style="margin-left:8px;font-size:14px;font-weight:bold">{{ r.culture_rating }}/100</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px">
+        <span style="font-weight:bold;font-size:12px;text-transform:uppercase">{{ r.created_at[:10] }}</span>
+        <span class="brutal-tag" style="background:{{ '#39ff14' if r.stipend_status == 'paid' else '#ff1493' }};color:{{ '#000' if r.stipend_status == 'paid' else '#fff' }}">{{ "DIBAYAR" if r.stipend_status == "paid" else "TIDAK DIBAYAR" }}</span>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

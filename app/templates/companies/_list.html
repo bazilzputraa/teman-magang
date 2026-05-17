@@ -1,0 +1,31 @@
+{% set borders = ['#ffde21','#ff1493','#00e5ff','#39ff14','#ff4500','#800080'] %}
+{% set shadows = ['#ffde21','#ff1493','#00e5ff','#39ff14','#ff4500','#800080'] %}
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px">
+  {% for c in companies %}
+  {% set ci = loop.index0 % 6 %}
+  <a href="/companies/{{ c.id }}"
+    style="display:block;border:4px solid {{ borders[ci] }};background:#fff;padding:20px;text-decoration:none;color:#000;box-shadow:7px 7px 0 {{ shadows[ci] }};transition:all 0.1s"
+    onmouseover="this.style.boxShadow='10px 10px 0 {{ shadows[ci] }}';this.style.transform='translate(-3px,-3px)'"
+    onmouseout="this.style.boxShadow='7px 7px 0 {{ shadows[ci] }}';this.style.transform='translate(0,0)'">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px">
+      <h3 style="font-size:18px;text-transform:uppercase;letter-spacing:-0.5px;max-width:70%">{{ c.name }}</h3>
+      {% if c.avg_rating and c.avg_rating > 0 %}
+      <span class="brutal-tag" style="background:#ffde21;font-size:13px;font-family:Impact,'Arial Black',sans-serif">★ {{ c.avg_rating }}</span>
+      {% endif %}
+    </div>
+    <p style="font-size:13px;margin-bottom:12px;line-height:1.4">{{ c.description[:120] }}{% if c.description|length > 120 %}...{% endif %}</p>
+    <div style="display:flex;gap:12px;font-size:12px;font-weight:bold;text-transform:uppercase">
+      <span class="brutal-tag" style="background:#000;color:#fff">{{ c.review_count }} ULASAN</span>
+      {% if c.paid_count %}
+      <span class="brutal-tag" style="background:#39ff14;color:#000">{{ c.paid_count }} DIBAYAR</span>
+      {% endif %}
+    </div>
+  </a>
+  {% endfor %}
+</div>
+{% if not companies %}
+<div class="brutal-card" style="padding:40px;text-align:center;grid-column:1/-1">
+  <p style="font-size:20px;font-weight:bold;text-transform:uppercase">TIDAK ADA PERUSAHAAN YANG COCOK</p>
+  <p style="margin-top:8px;font-size:14px">Coba kata kunci lain</p>
+</div>
+{% endif %}
